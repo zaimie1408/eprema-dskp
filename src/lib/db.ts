@@ -40,8 +40,19 @@ export function getPool(): Pool {
   const isLocal =
     connectionString.includes("localhost") || connectionString.includes("127.0.0.1");
 
+  let cleanConnectionString = connectionString;
+  if (!isLocal) {
+    try {
+      const parsed = new URL(connectionString);
+      parsed.searchParams.delete("sslmode");
+      cleanConnectionString = parsed.toString();
+    } catch {
+      cleanConnectionString = connectionString.replace(/([?&])sslmode=[^&]*(&?)/gi, "$1").replace(/[?&]$/, "");
+    }
+  }
+
   const pool = new Pool({
-    connectionString,
+    connectionString: cleanConnectionString,
     max: 5,
     ssl: isLocal ? undefined : { rejectUnauthorized: false },
   });
