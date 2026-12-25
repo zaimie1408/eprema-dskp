@@ -1,0 +1,18 @@
+{
+  "name": "e-PreMA DSKP · Sistem e-RPH KPM",
+  "short_name": "e-PreMA DSKP",
+  "description": "Sistem Perancangan Rekod Mengajar Harian (e-RPH) & Pentadbiran Sekolah berasaskan DSKP KPM untuk Telefon, Tablet & Desktop.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
